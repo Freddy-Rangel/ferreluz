@@ -1,0 +1,166 @@
+<!-- contactanos.html -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contáctanos - Ferreluz</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/estilos.css">
+    <script>
+        // Obtener el contexto de la aplicación desde la URL
+        const pathParts = window.location.pathname.split('/');
+        const contextPath = pathParts.length > 1 ? pathParts[1] : '';
+        window.BASE_URL = window.location.origin + (contextPath ? '/' + contextPath : '');
+    </script>
+</head>
+<body>
+    <header>  
+        <a href="index-cliente.html" class="logo-link">
+            <img src="../imagenes/Logotipo.svg" alt="Ferreluz" class="logo">
+        </a>
+        <div class="barra-busqueda">
+            <div class="espacio_filtro">
+                <i class="fa-solid fa-sliders"></i>
+                <select class="filtro">
+                    <option selected>Filtrar</option>
+                    <option>Herramientas</option>
+                    <option>Cocina</option>
+                    <option>Sala</option>
+                    <option>Baño</option>
+                    <option>Exteriores</option>
+                    <option>Cerámica</option>
+                    <option>Electrónica</option>
+                </select>
+            </div>
+            <input type="text" placeholder="Buscar producto...">
+            <button class="btn_buscar"><i class="fas fa-search"></i></button>
+        </div>
+        <div class="user-section">
+            <div id="usuarioNoLogueado" class="user-state">
+                <a href="../general/login.html" class="btn_sesion"> 
+                    <span>Iniciar Sesión</span>
+                    <i class="fa-regular fa-circle-user"></i>
+                </a>
+            </div>
+            
+            <div id="usuarioLogueado" class="user-state" style="display: none;">
+                <div class="user-info">
+                    <i class="fas fa-user"></i>
+                    <span class="user-name" data-usuario-info="nombre">Usuario</span>
+                    <div class="user-menu">
+                        <a href="perfil.html"><i class="fas fa-user-circle"></i> Mi Perfil</a>
+                        <a href="carrito.html"><i class="fas fa-shopping-cart"></i> Mi Carrito</a>
+                        <a href="#" onclick="window.location.href='../general/login.html'; localStorage.removeItem('usuario');"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+   <!-- Menú Naranja Original -->
+    <nav class="nav-main">
+        <div class="nav-container">
+            <div class="nav-links">
+                <a href="index-cliente.html" class="nav-link">Inicio</a>
+                <a href="sobre_nosotros.html" class="nav-link">Sobre Nosotros</a>
+                <a href="ubicacion.html" class="nav-link">Cómo llegar</a>
+                <a href="contactanos.html" class="nav-link active">Servicio al Cliente</a>
+            </div>
+        </div>
+    </nav>
+    
+    <section class="contacto-ferreteria">
+        <div class="container">
+            <h1 class="heading-1">Contáctanos</h1>
+            <p class="subtitulo" style="padding-top: 1rem;">
+                ¿Necesitas ayuda o tienes alguna pregunta? Estamos aquí para asistirte.
+            </p>
+            
+            <form class="formulario-contacto" id="formularioContacto">
+                <div class="form-grupo">
+                    <label for="nombre">Nombre Completo:</label>
+                    <input type="text" id="nombre" name="nombre" placeholder="Ej: Juan Pérez" required>
+                </div>
+
+                <div class="form-grupo">
+                    <label for="email">Correo Electrónico:</label>
+                    <input type="email" id="email" name="email" placeholder="Ej: tu@correo.com" required>
+                </div>
+
+                <div class="form-grupo">
+                    <label for="telefono">Teléfono (opcional):</label>
+                    <input type="tel" id="telefono" name="telefono" placeholder="Ej: +57 300 123 4567">
+                </div>
+
+                <div class="form-grupo">
+                    <label for="asunto">Asunto:</label>
+                    <input type="text" id="asunto" name="asunto" placeholder="Ej: Consulta sobre herramientas" required>
+                </div>
+
+                <div class="form-grupo">
+                    <label for="mensaje">Tu Mensaje:</label>
+                    <textarea id="mensaje" name="mensaje" rows="6" placeholder="Escribe tu mensaje aquí..." required></textarea>
+                </div>
+
+                <button type="submit" class="btn-enviar">
+                    <i class="fas fa-paper-plane"></i> Enviar Mensaje
+                </button>
+            </form>
+        </div>
+    </section>
+    
+    <div class="flotante-inferior-derecha">
+        <i class="fab fa-whatsapp whatsapp-flotante"></i>
+        <a href="carrito.html" class="btn-mi-carrito">
+            <span class="contador-carrito">0</span>
+            Mi carrito <i class="fas fa-shopping-cart"></i>
+        </a>
+    </div>
+   <script src="../general/assets/js/auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const formulario = document.getElementById('formularioContacto');
+            
+            formulario.addEventListener('submit', function(e) {
+                e.preventDefault();
+                enviarMensaje();
+            });
+        });
+        
+        function enviarMensaje() {
+            const nombre = document.getElementById('nombre').value;
+            const email = document.getElementById('email').value;
+            const asunto = document.getElementById('asunto').value;
+            const mensaje = document.getElementById('mensaje').value;
+            
+            // Simular envío de mensaje (en un sistema real, esto se enviaría al servidor)
+            alert(`¡Gracias ${nombre}! Tu mensaje ha sido enviado correctamente.\n\nTe contactaremos pronto a: ${email}`);
+            
+            // Limpiar formulario
+            document.getElementById('formularioContacto').reset();
+        }
+        
+        // Actualizar contador del carrito
+        async function actualizarContadorCarrito() {
+            try {
+                const baseUrl = window.BASE_URL || '';
+                const response = await fetch(`${baseUrl}/carrito`);
+                if (response.ok) {
+                    const carrito = await response.json();
+                    const contadores = document.querySelectorAll('.contador-carrito');
+                    contadores.forEach(contador => {
+                        contador.textContent = carrito.length;
+                        contador.style.display = carrito.length > 0 ? 'block' : 'none';
+                    });
+                }
+            } catch (error) {
+                console.error('Error actualizando contador:', error);
+            }
+        }
+        
+        // Actualizar contador al cargar la página
+        actualizarContadorCarrito();
+    </script>
+</body>
+</html>

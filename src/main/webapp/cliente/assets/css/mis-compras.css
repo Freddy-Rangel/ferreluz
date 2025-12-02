@@ -1,0 +1,306 @@
+.compras-main {
+    padding: 2rem 0;
+    background-color: #f8f9fa;
+    min-height: 80vh;
+}
+
+.compras-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.compras-titulo {
+    color: #2c3e50;
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.compras-subtitulo {
+    color: #7f8c8d;
+    font-size: 1.1rem;
+}
+
+.compra-item {
+    background: white;
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    border-left: 4px solid #3498db;
+}
+
+.compra-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+}
+
+.compra-numero {
+    color: #2c3e50;
+    margin: 0;
+    font-size: 1.2rem;
+}
+
+.compra-fecha {
+    color: #7f8c8d;
+    margin: 0.25rem 0 0 0;
+}
+
+.estado-badge {
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.estado-badge.entregado {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.estado-badge.proceso {
+    background-color: #fff3cd;
+    color: #856404;
+}
+
+.estado-badge.enviado {
+    background-color: #cce7ff;
+    color: #004085;
+}
+
+.compra-detalles {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.compra-resumen {
+    display: flex;
+    gap: 2rem;
+}
+
+.resumen-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.resumen-item span:first-child {
+    color: #7f8c8d;
+    font-size: 0.9rem;
+}
+
+.resumen-item span:last-child {
+    color: #2c3e50;
+    font-weight: bold;
+}
+
+.compra-total {
+    color: #e74c3c;
+    font-size: 1.1rem;
+}
+
+.compra-acciones {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.btn-ver-detalles, .btn-descargar-factura {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.btn-ver-detalles {
+    background-color: #3498db;
+    color: white;
+}
+
+.btn-ver-detalles:hover {
+    background-color: #2980b9;
+}
+
+.btn-descargar-factura {
+    background-color: #ecf0f1;
+    color: #2c3e50;
+}
+
+.btn-descargar-factura:hover {
+    background-color: #bdc3c7;
+}
+
+/* Modal de detalles */
+.detalles-compra {
+    max-width: 700px;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.compra-info-general {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+    padding: 1rem;
+    background-color: #f8f9fa;
+    border-radius: 5px;
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.info-item strong {
+    color: #7f8c8d;
+    font-size: 0.9rem;
+    margin-bottom: 0.25rem;
+}
+
+.compra-productos h4 {
+    color: #2c3e50;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #ecf0f1;
+}
+
+.producto-detalle {
+    display: flex;
+    align-items: center;
+    padding: 1rem;
+    border: 1px solid #ecf0f1;
+    border-radius: 5px;
+    margin-bottom: 0.5rem;
+    background-color: white;
+}
+
+.producto-imagen {
+    width: 60px;
+    height: 60px;
+    margin-right: 1rem;
+}
+
+.producto-imagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.producto-info {
+    flex: 1;
+}
+
+.producto-info h5 {
+    margin: 0 0 0.5rem 0;
+    color: #2c3e50;
+}
+
+.producto-precio-unitario, .producto-cantidad {
+    margin: 0.25rem 0;
+    color: #7f8c8d;
+    font-size: 0.9rem;
+}
+
+.producto-subtotal {
+    font-weight: bold;
+    color: #e74c3c;
+    font-size: 1.1rem;
+}
+
+/* Estados vacío y carga */
+.compras-vacio {
+    text-align: center;
+    padding: 4rem 2rem;
+}
+
+.vacio-content i {
+    font-size: 4rem;
+    color: #bdc3c7;
+    margin-bottom: 1rem;
+}
+
+.vacio-content h3 {
+    color: #2c3e50;
+    margin-bottom: 1rem;
+}
+
+.vacio-content p {
+    color: #7f8c8d;
+    margin-bottom: 2rem;
+}
+
+.btn-comprar-ahora {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    background-color: #e74c3c;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.btn-comprar-ahora:hover {
+    background-color: #c0392b;
+}
+
+.cargando, .error-carga {
+    text-align: center;
+    padding: 3rem;
+    color: #7f8c8d;
+}
+
+.cargando i, .error-carga i {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+.btn-reintentar {
+    padding: 0.5rem 1rem;
+    background-color: #3498db;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 1rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .compra-header {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .compra-detalles {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+    
+    .compra-resumen {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .compra-acciones {
+        width: 100%;
+        justify-content: space-between;
+    }
+    
+    .producto-detalle {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .producto-imagen {
+        margin-right: 0;
+        margin-bottom: 1rem;
+    }
+}

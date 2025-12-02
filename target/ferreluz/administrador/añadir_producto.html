@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Añadir Producto - Ferreluz</title>
+    <link rel="stylesheet" href="assets/css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="admin-body">
+    <header class="admin-header">
+        <div class="admin-navbar">
+            <div class="admin-brand">
+                <img src="../imagenes/Logotipo.svg" alt="Ferreluz" class="admin-logo">
+                <span>Añadir Producto</span>
+            </div>
+            <div class="admin-user">
+                <div class="user-welcome">
+                    <i class="fas fa-user-shield"></i>
+                    <span id="adminNombre">Administrador</span>
+                </div>
+                <div class="user-actions">
+                    <a href="../cliente/index-cliente.html" class="btn-store">
+                        <i class="fas fa-store"></i> Ir a Tienda
+                    </a>
+                    <a href="#" onclick="authManager.cerrarSesion()" class="btn-logout">
+                        <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="admin-container">
+        <aside class="admin-sidebar">
+            <nav class="admin-menu">
+                <a href="index.html" class="menu-item">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </a>
+               <a href="productos.html" class="menu-item">
+                    <i class="fas fa-boxes"></i>
+                    <span>Gestión de Productos</span>
+                    <span class="menu-badge" id="badgeProductos">0</span>
+                </a>
+                <a href="añadir_producto.html" class="menu-item active">
+                    <i class="fas fa-plus-circle"></i>
+                    <span>Añadir Producto</span>
+                </a>
+                <a href="#" class="menu-item">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>Ventas</span>
+                </a>
+                <a href="#" class="menu-item">
+                    <i class="fas fa-users"></i>
+                    <span>Clientes</span>
+                </a>
+                <div class="menu-divider"></div>
+                <a href="../cliente/index-cliente.html" class="menu-item">
+                    <i class="fas fa-store"></i>
+                    <span>Ver Tienda</span>
+                </a>
+                <a href="../login.html" class="menu-item logout" onclick="authManager.cerrarSesion()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Cerrar Sesión</span>
+                </a>
+            </nav>
+        </aside>
+
+        <main class="admin-main">
+            <div class="page-header">
+                <div class="header-content">
+                    <h1>Añadir Nuevo Producto</h1>
+                    <p>Completa la información del nuevo producto</p>
+                </div>
+                <a href="productos.html" class="btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Volver a Productos
+                </a>
+            </div>
+
+            <form id="formProducto" class="product-form">
+                <div class="form-grid">
+                    <!-- Información Básica -->
+                    <div class="form-section">
+                        <h3>Información Básica</h3>
+                        <div class="form-group">
+                            <label for="nombre">Nombre del Producto *</label>
+                            <input type="text" id="nombre" name="nombre" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="descripcion">Descripción</label>
+                            <textarea id="descripcion" name="descripcion" rows="4" placeholder="Describe el producto..."></textarea>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="precio">Precio (COP) *</label>
+                                <input type="number" id="precio" name="precio" step="0.01" min="0" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="cantidad">Cantidad en Stock *</label>
+                                <input type="number" id="cantidad" name="cantidad" min="0" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Categoría y Códigos -->
+                    <div class="form-section">
+                        <h3>Categoría y Códigos</h3>
+                        <div class="form-group">
+                            <label for="categoria">Categoría *</label>
+                            <select id="categoria" name="categoria" required>
+                                <option value="">Seleccionar categoría</option>
+                                <option value="Herramientas Manuales">Herramientas Manuales</option>
+                                <option value="Herramientas Eléctricas">Herramientas Eléctricas</option>
+                                <option value="Materiales Eléctricos">Materiales Eléctricos</option>
+                                <option value="Iluminación">Iluminación</option>
+                                <option value="Ferretería General">Ferretería General</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="codigoBarras">Código de Barras</label>
+                            <input type="text" id="codigoBarras" name="codigoBarras" placeholder="Opcional">
+                        </div>
+                        <div class="form-group">
+                            <label for="marca">Marca</label>
+                            <input type="text" id="marca" name="marca">
+                        </div>
+                    </div>
+
+                    <!-- Características -->
+                    <div class="form-section">
+                        <h3>Características</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="color">Color</label>
+                                <input type="text" id="color" name="color">
+                            </div>
+                            <div class="form-group">
+                                <label for="material">Material</label>
+                                <input type="text" id="material" name="material">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="dimensiones">Dimensiones</label>
+                                <input type="text" id="dimensiones" name="dimensiones" placeholder="ej: 10x20x30 cm">
+                            </div>
+                            <div class="form-group">
+                                <label for="peso">Peso (kg)</label>
+                                <input type="number" id="peso" name="peso" step="0.001" min="0">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Imagen y Garantía -->
+                    <div class="form-section">
+                        <h3>Imagen y Garantía</h3>
+                        <div class="form-group">
+                            <label for="imagen">Imagen del Producto</label>
+                            <div class="file-upload">
+                                <input type="file" id="imagen" name="imagen" accept="image/*">
+                                <label for="imagen" class="file-label">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                    <span>Seleccionar imagen</span>
+                                </label>
+                                <div id="imagenPreview" class="image-preview"></div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="garantiaMeses">Garantía (meses)</label>
+                            <input type="number" id="garantiaMeses" name="garantiaMeses" min="0" value="12">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary btn-large">
+                        <i class="fas fa-save"></i> Guardar Producto
+                    </button>
+                    <button type="button" class="btn-secondary" onclick="window.history.back()">
+                        <i class="fas fa-times"></i> Cancelar
+                    </button>
+                </div>
+            </form>
+
+            <div id="mensajeFormulario" class="mensaje-formulario" style="display: none;"></div>
+        </main>
+    </div>
+
+    <script>
+        window.BASE_URL = 'http://localhost:8084/ferreluz-backend';
+    </script>
+    <script src="../general/assets/js/auth.js"></script>
+    <script src="assets/js/admin-productos.js"></script>
+</body>
+</html>

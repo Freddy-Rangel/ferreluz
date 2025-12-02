@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Productos - Ferreluz</title>
+    <link rel="stylesheet" href="assets/css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="admin-body">
+    <header class="admin-header">
+        <div class="admin-navbar">
+            <div class="admin-brand">
+                <img src="../imagenes/Logotipo.svg" alt="Ferreluz" class="admin-logo">
+                <span>Gestión de Productos</span>
+            </div>
+            <div class="admin-user">
+                <div class="user-welcome">
+                    <i class="fas fa-user-shield"></i>
+                    <span id="adminNombre">Administrador</span>
+                </div>
+                <div class="user-actions">
+                    <a href="../cliente/index-cliente.html" class="btn-store">
+                        <i class="fas fa-store"></i> Ir a Tienda
+                    </a>
+                    <a href="#" onclick="authManager.cerrarSesion()" class="btn-logout">
+                        <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="admin-container">
+        <aside class="admin-sidebar">
+            <nav class="admin-menu">
+                <a href="index.html" class="menu-item">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="productos.html" class="menu-item active">
+                    <i class="fas fa-boxes"></i>
+                    <span>Gestión de Productos</span>
+                    <span class="menu-badge" id="badgeProductos">0</span>
+                </a>
+                <a href="añadir_producto.html" class="menu-item">
+                    <i class="fas fa-plus-circle"></i>
+                    <span>Añadir Producto</span>
+                </a>
+                <a href="#" class="menu-item">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>Ventas</span>
+                </a>
+                <a href="#" class="menu-item">
+                    <i class="fas fa-users"></i>
+                    <span>Clientes</span>
+                </a>
+                <div class="menu-divider"></div>
+                <a href="../cliente/index-cliente.html" class="menu-item">
+                    <i class="fas fa-store"></i>
+                    <span>Ver Tienda</span>
+                </a>
+                <a href="../login.html" class="menu-item logout" onclick="authManager.cerrarSesion()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Cerrar Sesión</span>
+                </a>
+            </nav>
+        </aside>
+
+        <main class="admin-main">
+            <div class="page-header">
+                <div class="header-content">
+                    <h1>Gestión de Productos</h1>
+                    <p>Administra el inventario de productos de la ferretería</p>
+                </div>
+                <a href="añadir_producto.html" class="btn-primary">
+                    <i class="fas fa-plus"></i> Nuevo Producto
+                </a>
+            </div>
+
+            <!-- Controles de Búsqueda y Filtros -->
+            <div class="controls-bar">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="busquedaProductos" placeholder="Buscar productos...">
+                </div>
+                <div class="filters">
+                    <select id="filtroCategoria">
+                        <option value="">Todas las categorías</option>
+                        <option value="Herramientas Manuales">Herramientas Manuales</option>
+                        <option value="Herramientas Eléctricas">Herramientas Eléctricas</option>
+                        <option value="Materiales Eléctricos">Materiales Eléctricos</option>
+                        <option value="Iluminación">Iluminación</option>
+                        <option value="Ferretería General">Ferretería General</option>
+                    </select>
+                    <select id="filtroEstado">
+                        <option value="todos">Todos los estados</option>
+                        <option value="activos">Solo activos</option>
+                        <option value="inactivos">Solo inactivos</option>
+                    </select>
+                    <select id="filtroStock">
+                        <option value="todos">Todo el stock</option>
+                        <option value="bajo">Stock bajo</option>
+                        <option value="agotado">Agotados</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Estadísticas Rápidas -->
+            <div class="stats-mini">
+                <div class="stat-mini">
+                    <span class="stat-number" id="totalProductosMini">0</span>
+                    <span class="stat-label">Total</span>
+                </div>
+                <div class="stat-mini">
+                    <span class="stat-number" id="productosActivosMini">0</span>
+                    <span class="stat-label">Activos</span>
+                </div>
+                <div class="stat-mini">
+                    <span class="stat-number stock-bajo" id="stockBajoMini">0</span>
+                    <span class="stat-label">Stock Bajo</span>
+                </div>
+                <div class="stat-mini">
+                    <span class="stat-number stock-agotado" id="stockAgotadoMini">0</span>
+                    <span class="stat-label">Agotados</span>
+                </div>
+            </div>
+
+            <!-- Lista de Productos -->
+            <div class="products-section">
+                <div class="section-header">
+                    <h3>Lista de Productos</h3>
+                    <div class="section-actions">
+                        <button class="btn-secondary" onclick="adminProductos.exportarProductos()">
+                            <i class="fas fa-download"></i> Exportar
+                        </button>
+                        <button class="btn-secondary" onclick="adminProductos.recargarProductos()">
+                            <i class="fas fa-sync-alt"></i> Actualizar
+                        </button>
+                    </div>
+                </div>
+
+                <div id="listaProductos" class="products-grid">
+                    <div class="cargando">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        <p>Cargando productos...</p>
+                    </div>
+                </div>
+
+                <!-- Paginación -->
+                <div class="pagination" id="paginacion">
+                    <!-- La paginación se genera dinámicamente -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal de Confirmación -->
+    <div id="modalConfirmacion" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 id="modalTitulo">Confirmar acción</h4>
+                <button class="btn-cerrar" onclick="adminProductos.cerrarModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p id="modalMensaje">¿Estás seguro de realizar esta acción?</p>
+            </div>
+            <div class="modal-actions">
+                <button id="modalBtnConfirmar" class="btn-danger">Confirmar</button>
+                <button class="btn-secondary" onclick="adminProductos.cerrarModal()">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        window.BASE_URL = 'http://localhost:8084/ferreluz-backend';
+    </script>
+    <script src="../general/assets/js/auth.js"></script>
+    <script src="assets/js/admin-productos.js"></script>
+</body>
+</html>

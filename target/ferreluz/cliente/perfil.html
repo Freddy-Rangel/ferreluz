@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Perfil - Ferreluz</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/estilos.css">
+    <link rel="stylesheet" href="assets/css/perfil.css">
+</head>
+<body>
+    <header>  
+        <a href="index-cliente.html" class="logo-link">
+            <img src="../assets/imagenes/Logotipo.svg" alt="Ferreluz" class="logo">
+        </a>
+        
+        <div class="barra-busqueda">
+            <div class="espacio_filtro">
+                <i class="fa-solid fa-sliders"></i>
+                <select class="filtro">
+                    <option value="">Todas las categorías</option>
+                    <option value="Herramientas Manuales">Herramientas Manuales</option>
+                    <option value="Herramientas Eléctricas">Herramientas Eléctricas</option>
+                    <option value="Materiales Eléctricos">Materiales Eléctricos</option>
+                    <option value="Iluminación">Iluminación</option>
+                    <option value="Ferretería General">Ferretería General</option>
+                </select>
+            </div>
+            <input type="text" placeholder="Buscar producto...">
+            <button class="btn_buscar"><i class="fas fa-search"></i></button>
+        </div>
+        
+        <div class="user-section">
+            <div id="usuarioNoLogueado" class="user-state">
+                <a href="../general/login.html" class="btn_sesion"> 
+                    <span>Iniciar Sesión</span>
+                    <i class="fa-regular fa-circle-user"></i>
+                </a>
+            </div>
+            
+            <div id="usuarioLogueado" class="user-state" style="display: none;">
+                <div class="user-info">
+                    <i class="fas fa-user"></i>
+                    <span class="user-name" data-usuario-info="nombre">Usuario</span>
+                    <div class="user-menu">
+                        <a href="perfil.html"><i class="fas fa-user-circle"></i> Mi Perfil</a>
+                        <a href="carrito.html"><i class="fas fa-shopping-cart"></i> Mi Carrito</a>
+                        <a href="#" onclick="window.location.href='../general/login.html'; localStorage.removeItem('usuario');"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <nav class="nav-main">
+        <div class="nav-container">
+            <a href="#" class="nav-toggle" id="navToggle">
+                <i class="fas fa-bars"></i>
+            </a>
+            <div class="nav-links" id="navLinks">
+                <a href="index-cliente.html" class="nav-link">Inicio</a>
+                <a href="sobre_nosotros.html" class="nav-link">Sobre Nosotros</a>
+                <a href="ubicacion.html" class="nav-link">Cómo llegar</a>
+                <a href="contactanos.html" class="nav-link">Servicio al Cliente</a>
+                <a href="producto.html" class="nav-link">Productos</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="perfil-main">
+        <div class="container">
+            <!-- Header del Perfil -->
+            <div class="perfil-header">
+                <div class="perfil-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="perfil-info">
+                    <h1 id="perfilNombre">Cargando...</h1>
+                    <p id="perfilEmail">cargando@ejemplo.com</p>
+                    <span class="perfil-badge cliente">
+                        <i class="fas fa-user-check"></i>
+                        Cliente
+                    </span>
+                </div>
+            </div>
+
+            <div class="perfil-content">
+                <!-- Sidebar -->
+                <aside class="perfil-sidebar">
+                    <div class="sidebar-card">
+                        <ul class="nav-perfil">
+                            <li><a href="#informacion-personal" class="active" onclick="perfilManager.mostrarSeccion('informacion-personal')">
+                                <i class="fas fa-user"></i>
+                                Información Personal
+                            </a></li>
+                            <li><a href="#direcciones" onclick="perfilManager.mostrarSeccion('direcciones')">
+                                <i class="fas fa-map-marker-alt"></i>
+                                Direcciones
+                            </a></li>
+                            <li><a href="#historial-pedidos" onclick="perfilManager.mostrarSeccion('historial-pedidos')">
+                                <i class="fas fa-shopping-bag"></i>
+                                Historial de Pedidos
+                            </a></li>
+                            <li><a href="#seguridad" onclick="perfilManager.mostrarSeccion('seguridad')">
+                                <i class="fas fa-shield-alt"></i>
+                                Seguridad
+                            </a></li>
+                            <li><a href="#" onclick="window.location.href='../general/login.html'; localStorage.removeItem('usuario');">
+                                <i class="fas fa-sign-out-alt"></i>
+                                Cerrar Sesión
+                            </a></li>
+                        </ul>
+                    </div>
+
+                    <div class="sidebar-card stats-card">
+                        <span class="stat-number" id="totalPedidos">0</span>
+                        <span class="stat-label">Pedidos Realizados</span>
+                    </div>
+
+                    <div class="sidebar-card stats-card">
+                        <span class="stat-number" id="miembroDesde">2024</span>
+                        <span class="stat-label">Miembro Desde</span>
+                    </div>
+                </aside>
+
+                <!-- Secciones del Perfil -->
+                <div class="perfil-secciones">
+                    <!-- Información Personal -->
+                    <section id="seccion-informacion-personal" class="seccion-card">
+                        <div class="seccion-header">
+                            <h2>Información Personal</h2>
+                            <button class="btn-editar" onclick="perfilManager.toggleEdicion('informacion-personal')">
+                                <i class="fas fa-edit"></i> Editar
+                            </button>
+                        </div>
+                        <div class="seccion-body">
+                            <div class="info-grid">
+                                <div class="info-group">
+                                    <span class="info-label">Nombre Completo</span>
+                                    <div class="info-value" id="infoNombre">Cargando...</div>
+                                    <input type="text" class="form-input" id="inputNombre" style="display: none;" placeholder="Nombre completo">
+                                </div>
+                                <div class="info-group">
+                                    <span class="info-label">Correo Electrónico</span>
+                                    <div class="info-value" id="infoEmail">cargando@ejemplo.com</div>
+                                    <input type="email" class="form-input" id="inputEmail" style="display: none;" placeholder="Correo electrónico">
+                                </div>
+                                <div class="info-group">
+                                    <span class="info-label">Teléfono</span>
+                                    <div class="info-value" id="infoTelefono">No especificado</div>
+                                    <input type="tel" class="form-input" id="inputTelefono" style="display: none;" placeholder="Teléfono">
+                                </div>
+                                <div class="info-group">
+                                    <span class="info-label">Fecha de Nacimiento</span>
+                                    <div class="info-value" id="infoNacimiento">No especificada</div>
+                                    <input type="date" class="form-input" id="inputNacimiento" style="display: none;">
+                                </div>
+                            </div>
+                            <div class="form-actions" id="acciones-personal" style="display: none;">
+                                <button class="btn-guardar" onclick="perfilManager.guardarInformacionPersonal()">
+                                    <i class="fas fa-save"></i> Guardar Cambios
+                                </button>
+                                <button class="btn-cancelar" onclick="perfilManager.cancelarEdicion('informacion-personal')">
+                                    <i class="fas fa-times"></i> Cancelar
+                                </button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Direcciones -->
+                    <section id="seccion-direcciones" class="seccion-card" style="display: none;">
+                        <div class="seccion-header">
+                            <h2>Mis Direcciones</h2>
+                            <button class="btn-editar" onclick="perfilManager.agregarDireccion()">
+                                <i class="fas fa-plus"></i> Agregar Dirección
+                            </button>
+                        </div>
+                        <div class="seccion-body">
+                            <div id="lista-direcciones">
+                                <div class="direccion-card">
+                                    <div class="direccion-info">
+                                        <h4>Casa Principal</h4>
+                                        <p>Calle 123 #45-67, Barrio Centro</p>
+                                        <p>Bogotá, Colombia</p>
+                                        <p>Teléfono: +57 300 123 4567</p>
+                                    </div>
+                                    <div class="direccion-acciones">
+                                        <button class="btn-editar" onclick="perfilManager.editarDireccion(1)">
+                                            <i class="fas fa-edit"></i> Editar
+                                        </button>
+                                        <button class="btn-eliminar" onclick="perfilManager.eliminarDireccion(1)">
+                                            <i class="fas fa-trash"></i> Eliminar
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Historial de Pedidos -->
+                    <section id="seccion-historial-pedidos" class="seccion-card" style="display: none;">
+                        <div class="seccion-header">
+                            <h2>Historial de Pedidos</h2>
+                        </div>
+                        <div class="seccion-body">
+                            <table class="historial-pedidos">
+                                <thead>
+                                    <tr>
+                                        <th>Número de Pedido</th>
+                                        <th>Fecha</th>
+                                        <th>Total</th>
+                                        <th>Estado</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tabla-pedidos">
+                                    <tr>
+                                        <td colspan="5">
+                                            <div class="sin-pedidos">
+                                                <i class="fas fa-shopping-bag"></i>
+                                                <h3>No hay pedidos realizados</h3>
+                                                <p>Cuando realices tu primer pedido, aparecerá aquí.</p>
+                                                <a href="index-cliente.html" class="btn-continuar-comprando">
+                                                    <i class="fas fa-shopping-cart"></i> Comenzar a Comprar
+                                                </a>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <!-- Seguridad -->
+                    <section id="seccion-seguridad" class="seccion-card" style="display: none;">
+                        <div class="seccion-header">
+                            <h2>Seguridad de la Cuenta</h2>
+                        </div>
+                        <div class="seccion-body">
+                            <div class="info-grid">
+                                <div class="info-group">
+                                    <span class="info-label">Contraseña</span>
+                                    <div class="info-value">••••••••</div>
+                                </div>
+                                <div class="info-group">
+                                    <span class="info-label">Último Acceso</span>
+                                    <div class="info-value" id="infoUltimoAcceso">Cargando...</div>
+                                </div>
+                                <div class="info-group">
+                                    <span class="info-label">Sesiones Activas</span>
+                                    <div class="info-value">1 dispositivo</div>
+                                </div>
+                            </div>
+                            <div class="form-actions">
+                                <button class="btn-guardar" onclick="perfilManager.cambiarContrasena()">
+                                    <i class="fas fa-key"></i> Cambiar Contraseña
+                                </button>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+               <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <img src="../assets/imagenes/Logotipo.svg" alt="Ferreluz" class="footer-logo">
+                    <p>Tu ferretería de confianza con más de 10 años de experiencia.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Enlaces Rápidos</h4>
+                    <ul>
+                        <li><a href="index-cliente.html">Inicio</a></li>
+                        <li><a href="sobre_nosotros.html">Sobre Nosotros</a></li>
+                        <li><a href="producto.html">Productos</a></li>
+                        <li><a href="contactanos.html">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Categorías</h4>
+                    <ul>
+                        <li><a href="#">Herramientas Manuales</a></li>
+                        <li><a href="#">Herramientas Eléctricas</a></li>
+                        <li><a href="#">Materiales Eléctricos</a></li>
+                        <li><a href="#">Iluminación</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contacto</h4>
+                    <div class="contact-info">
+                        <p><i class="fas fa-map-marker-alt"></i> Calle 11 # 7-52, Barrio San Antonio</p>
+                        <p><i class="fas fa-phone"></i> +57 310 123 4567</p>
+                        <p><i class="fas fa-envelope"></i> info@ferreluz.com</p>
+                        <p><i class="fas fa-clock"></i> Lun-Vie: 8:00 AM - 6:00 PM</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Ferretería Ferreluz. Todos los derechos reservados.</p>
+            </div>
+            </div>
+            </div>
+        </div>
+    </footer>
+
+    <div class="flotante-inferior-derecha">
+        <a href="https://wa.me/573101234567" class="whatsapp-flotante" target="_blank">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+        <a href="carrito.html" class="btn-mi-carrito">
+            <span class="contador-carrito">0</span>
+            <i class="fas fa-shopping-cart"></i>
+        </a>
+    </div>
+
+    <script>
+        window.BASE_URL = 'http://localhost:8084/ferreluz-backend';
+    </script>
+    <script src="../general/assets/js/auth.js"></script>
+    <script src="assets/js/perfil.js"></script>
+</body>
+</html>

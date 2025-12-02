@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión - Ferreluz</title>
+    <link rel="stylesheet" href="assets/css/login.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <div class="contenedor">
+        <div class="container-login">
+            <img src="../imagenes/lux.jpeg" class="imagen-banner" alt="Imagen equipo">
+            <div class="filtro"></div>
+        </div>
+        
+        <div class="login-container">
+            <a href="../cliente/index-cliente.html">
+                <img src="../imagenes/Logotipo.svg" class="logo" alt="Logo Ferreluz">
+            </a>
+            
+            <h2>Iniciar Sesión</h2>
+            
+            <form id="formLogin">
+                <div class="input-group">
+                    <label for="usuario">Usuario:</label>
+                    <input type="text" id="usuario" name="usuario" placeholder="Escribe tu usuario" required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="contraseña">Contraseña:</label>
+                    <input type="password" id="contraseña" name="contraseña" placeholder="Escribe tu contraseña" required>
+                </div>
+                
+                <button type="submit" class="boton">
+                    <i class="fas fa-sign-in-alt"></i> Iniciar Sesión
+                </button>
+                
+                <div class="links">
+                    <a href="#" id="recuperarContrasena">¿Olvidaste tu contraseña?</a>
+                    <br>
+                    <strong>o</strong>
+                </div>
+                
+                <a href="registro.html" class="boton secundario">
+                    <i class="fas fa-user-plus"></i> Crear cuenta nueva
+                </a>
+            </form>
+
+            <div id="mensajeError" class="mensaje-error" style="display: none;"></div>
+        </div>
+    </div>
+
+    <script>
+        // Obtener el contexto de la aplicación desde la URL
+        const pathParts = window.location.pathname.split('/');
+        const contextPath = pathParts.length > 1 ? pathParts[1] : '';
+        window.BASE_URL = window.location.origin + (contextPath ? '/' + contextPath : '');
+    </script>
+    <script src="assets/js/auth.js"></script>
+</body>
+</html>

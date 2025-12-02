@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Carrito - Ferreluz</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/estilos.css">
+    <link rel="stylesheet" href="assets/css/carrito.css">
+</head>
+<body>
+    <header>  
+       <a href="index-cliente.html" class="logo-link">
+            <img src="../imagenes/Logotipo.svg" alt="Ferreluz" class="logo">
+        </a>
+        
+        <div class="barra-busqueda">
+            <div class="espacio_filtro">
+                <i class="fa-solid fa-sliders"></i>
+                <select class="filtro">
+                    <option value="">Todas las categorías</option>
+                    <option value="Herramientas Manuales">Herramientas Manuales</option>
+                    <option value="Herramientas Eléctricas">Herramientas Eléctricas</option>
+                    <option value="Materiales Eléctricos">Materiales Eléctricos</option>
+                    <option value="Iluminación">Iluminación</option>
+                    <option value="Ferretería General">Ferretería General</option>
+                </select>
+            </div>
+            <input type="text" placeholder="Buscar producto...">
+            <button class="btn_buscar"><i class="fas fa-search"></i></button>
+        </div>
+        
+        <div class="user-section">
+            <div id="usuarioNoLogueado" class="user-state">
+                <a href="../general/login.html" class="btn_sesion"> 
+                    <span>Iniciar Sesión</span>
+                    <i class="fa-regular fa-circle-user"></i>
+                </a>
+            </div>
+            
+            <div id="usuarioLogueado" class="user-state" style="display: none;">
+                <div class="user-info">
+                    <i class="fas fa-user"></i>
+                    <span class="user-name" data-usuario-info="nombre">Usuario</span>
+                    <div class="user-menu">
+                        <a href="perfil.html"><i class="fas fa-user-circle"></i> Mi Perfil</a>
+                        <a href="carrito.html"><i class="fas fa-shopping-cart"></i> Mi Carrito</a>
+                        <a href="#" onclick="window.location.href='../general/login.html'; localStorage.removeItem('usuario');"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Menú Naranja Original -->
+    <nav class="nav-main">
+        <div class="nav-container">
+            <div class="nav-links">
+                <a href="index-cliente.html" class="nav-link">Inicio</a>
+                <a href="sobre_nosotros.html" class="nav-link">Sobre Nosotros</a>
+                <a href="ubicacion.html" class="nav-link">Cómo llegar</a>
+                <a href="contactanos.html" class="nav-link">Servicio al Cliente</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="carrito-main">
+        <div class="container">
+            <div class="carrito-header">
+                <h1 class="carrito-titulo">Mi Carrito de Compras</h1>
+                <div class="carrito-steps">
+                    <div class="step active">
+                        <span class="step-number">1</span>
+                        <span class="step-text">Carrito</span>
+                    </div>
+                    <div class="step">
+                        <span class="step-number">2</span>
+                        <span class="step-text">Datos de Envío</span>
+                    </div>
+                    <div class="step">
+                        <span class="step-number">3</span>
+                        <span class="step-text">Pago</span>
+                    </div>
+                    <div class="step">
+                        <span class="step-number">4</span>
+                        <span class="step-text">Confirmación</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="carrito-content">
+                <div class="carrito-items-section">
+                    <div class="section-header">
+                        <h3>Productos en el Carrito</h3>
+                        <button class="btn-vaciar" onclick="carritoManager.vaciarCarrito()">
+                            <i class="fas fa-trash"></i> Vaciar Carrito
+                        </button>
+                    </div>
+                    
+                    <div class="carrito-items" id="carritoItems">
+                        <div class="cargando">
+                            <i class="fas fa-spinner fa-spin"></i>
+                            <p>Cargando carrito...</p>
+                        </div>
+                    </div>
+                    
+                    <div class="carrito-actions">
+                        <a href="index-cliente.html" class="btn-continuar-comprando">
+                            <i class="fas fa-arrow-left"></i> Continuar Comprando
+                        </a>
+                    </div>
+                </div>
+
+                <div class="carrito-resumen">
+                    <div class="resumen-card">
+                        <h3 class="resumen-titulo">Resumen del Pedido</h3>
+                        
+                        <div class="resumen-linea">
+                            <span>Productos:</span>
+                            <span class="productos-seleccionados-contador">0</span>
+                        </div>
+                        <div class="resumen-linea">
+                            <span>Subtotal:</span>
+                            <span class="costo-total">$0</span>
+                        </div>
+                        <div class="resumen-linea">
+                            <span>Envío:</span>
+                            <span class="costo-envio">$0</span>
+                        </div>
+                        <div class="resumen-linea">
+                            <span>IVA (19%):</span>
+                            <span id="ivaTotal">$0</span>
+                        </div>
+                        
+                        <div class="resumen-total">
+                            <span>Total:</span>
+                            <span class="gran-total">$0</span>
+                        </div>
+
+                        <div class="envio-options">
+                            <h4>Método de Envío</h4>
+                            <div class="envio-option">
+                                <input type="radio" id="envio-estandar" name="envio" checked>
+                                <label for="envio-estandar">
+                                    <span>Envío Estándar</span>
+                                    <span>Gratis (3-5 días)</span>
+                                </label>
+                            </div>
+                            <div class="envio-option">
+                                <input type="radio" id="envio-express" name="envio">
+                                <label for="envio-express">
+                                    <span>Envío Express</span>
+                                    <span>$15.000 (24 horas)</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="resumen-actions">
+                            <button class="btn-pagar" onclick="carritoManager.procesarPago()">
+                                <i class="fas fa-lock"></i> Proceder al Pago
+                            </button>
+                            <div class="secure-payment">
+                                <i class="fas fa-shield-alt"></i>
+                                <span>Pago 100% seguro</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="benefits-card">
+                        <h4>Beneficios de tu compra</h4>
+                        <ul class="benefits-list">
+                            <li><i class="fas fa-shield-alt"></i> Garantía en todos los productos</li>
+                            <li><i class="fas fa-truck"></i> Envío gratis desde $100.000</li>
+                            <li><i class="fas fa-undo"></i> Devoluciones en 30 días</li>
+                            <li><i class="fas fa-headset"></i> Soporte técnico incluido</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal de Compra Exitosa -->
+    <div id="compra-exitosa-modal" class="modal" style="display: none;">
+        <div class="modal-content compra-exitosa">
+            <div class="modal-header">
+                <button class="btn-cerrar" onclick="carritoManager.cerrarModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="success-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h3>¡Compra Exitosa!</h3>
+                <p>Tu pedido ha sido procesado correctamente.</p>
+                <div class="compra-info">
+                    <p><strong>Número de orden:</strong> #ORD-<span id="numeroOrden">000001</span></p>
+                    <p><strong>Total pagado:</strong> <span id="totalPagado">$0</span></p>
+                    <p><strong>Fecha de entrega estimada:</strong> <span id="fechaEntrega">--/--/----</span></p>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button onclick="carritoManager.cerrarModal()" class="btn-primary">
+                    <i class="fas fa-shopping-bag"></i> Seguir Comprando
+                </button>
+                <button onclick="carritoManager.verOrden()" class="btn-secondary">
+                    <i class="fas fa-file-invoice"></i> Ver Detalles
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <img src="assets/imagenes/Logotipo.svg" alt="Ferreluz" class="footer-logo">
+                    <p>Tu ferretería de confianza con más de 10 años de experiencia.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Enlaces Rápidos</h4>
+                    <ul>
+                        <li><a href="index-cliente.html">Inicio</a></li>
+                        <li><a href="sobre_nosotros.html">Sobre Nosotros</a></li>
+                        <li><a href="producto.html">Productos</a></li>
+                        <li><a href="contactanos.html">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Categorías</h4>
+                    <ul>
+                        <li><a href="#">Herramientas Manuales</a></li>
+                        <li><a href="#">Herramientas Eléctricas</a></li>
+                        <li><a href="#">Materiales Eléctricos</a></li>
+                        <li><a href="#">Iluminación</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contacto</h4>
+                    <div class="contact-info">
+                        <p><i class="fas fa-map-marker-alt"></i> Calle 11 # 7-52, Barrio San Antonio</p>
+                        <p><i class="fas fa-phone"></i> +57 310 123 4567</p>
+                        <p><i class="fas fa-envelope"></i> info@ferreluz.com</p>
+                        <p><i class="fas fa-clock"></i> Lun-Vie: 8:00 AM - 6:00 PM</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Ferretería Ferreluz. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="flotante-inferior-derecha">
+        <a href="https://wa.me/573101234567" class="whatsapp-flotante" target="_blank">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <script>
+        window.BASE_URL = 'http://localhost:8084/ferreluz-backend';
+    </script>
+    <script src="../general/assets/js/auth.js"></script>
+    <script src="assets/js/carrito.js"></script>
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis Compras - Ferreluz</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/estilos.css">
+    <link rel="stylesheet" href="assets/css/mis-compras.css">
+</head>
+<body>
+    <header>  
+        <a href="index-cliente.html" class="logo-link">
+            <img src="assets/imagenes/Logotipo.svg" alt="Ferreluz" class="logo">
+        </a>
+        
+        <div class="barra-busqueda">
+            <div class="espacio_filtro">
+                <i class="fa-solid fa-sliders"></i>
+                <select class="filtro">
+                    <option value="">Todas las categorías</option>
+                    <option value="Herramientas Manuales">Herramientas Manuales</option>
+                    <option value="Herramientas Eléctricas">Herramientas Eléctricas</option>
+                    <option value="Materiales Eléctricos">Materiales Eléctricos</option>
+                    <option value="Iluminación">Iluminación</option>
+                    <option value="Ferretería General">Ferretería General</option>
+                </select>
+            </div>
+            <input type="text" placeholder="Buscar producto...">
+            <button class="btn_buscar"><i class="fas fa-search"></i></button>
+        </div>
+        
+        <div class="user-section">
+            <div id="usuarioNoLogueado" class="user-state">
+                <a href="../general/login.html" class="btn_sesion"> 
+                    <span>Iniciar Sesión</span>
+                    <i class="fa-regular fa-circle-user"></i>
+                </a>
+            </div>
+            
+            <div id="usuarioLogueado" class="user-state" style="display: none;">
+                <div class="user-info">
+                    <i class="fas fa-user"></i>
+                    <span class="user-name" data-usuario-info="nombre">Usuario</span>
+                    <div class="user-menu">
+                        <a href="perfil.html"><i class="fas fa-user-circle"></i> Mi Perfil</a>
+                        <a href="carrito.html"><i class="fas fa-shopping-cart"></i> Mi Carrito</a>
+                        <a href="mis-compras.html"><i class="fas fa-shopping-bag"></i> Mis Compras</a>
+                        <a href="#" onclick="window.location.href='../general/login.html'; localStorage.removeItem('usuario');"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <nav class="nav-main">
+        <div class="nav-container">
+            <a href="#" class="nav-toggle" id="navToggle">
+                <i class="fas fa-bars"></i>
+            </a>
+            <div class="nav-links" id="navLinks">
+                <a href="index-cliente.html" class="nav-link">Inicio</a>
+                <a href="sobre_nosotros.html" class="nav-link">Sobre Nosotros</a>
+                <a href="ubicacion.html" class="nav-link">Cómo llegar</a>
+                <a href="contactanos.html" class="nav-link">Servicio al Cliente</a>
+                <a href="producto.html" class="nav-link">Productos</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="compras-main">
+        <div class="container">
+            <div class="compras-header">
+                <h1 class="compras-titulo">Mis Compras</h1>
+                <p class="compras-subtitulo">Historial de todas tus compras realizadas</p>
+            </div>
+
+            <div class="compras-content">
+                <div class="compras-lista" id="comprasLista">
+                    <div class="cargando">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        <p>Cargando historial de compras...</p>
+                    </div>
+                </div>
+                
+                <div class="compras-vacio" id="comprasVacio" style="display: none;">
+                    <div class="vacio-content">
+                        <i class="fas fa-shopping-bag"></i>
+                        <h3>No tienes compras realizadas</h3>
+                        <p>Cuando realices tu primera compra, aparecerá aquí.</p>
+                        <a href="producto.html" class="btn-comprar-ahora">
+                            <i class="fas fa-shopping-cart"></i> Comprar Ahora
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal de Detalles de Compra -->
+    <div id="detallesCompraModal" class="modal">
+        <div class="modal-content detalles-compra">
+            <div class="modal-header">
+                <h3>Detalles de la Compra</h3>
+                <button class="btn-cerrar" onclick="comprasManager.cerrarModalDetalles()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="compra-info-general">
+                    <div class="info-item">
+                        <strong>Número de Orden:</strong>
+                        <span id="modalNumeroOrden">-</span>
+                    </div>
+                    <div class="info-item">
+                        <strong>Fecha:</strong>
+                        <span id="modalFechaCompra">-</span>
+                    </div>
+                    <div class="info-item">
+                        <strong>Total:</strong>
+                        <span id="modalTotalCompra">-</span>
+                    </div>
+                </div>
+                
+                <div class="compra-productos">
+                    <h4>Productos</h4>
+                    <div class="productos-lista" id="modalProductosLista">
+                        <!-- Los productos se cargarán aquí -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="main-footer">
+       <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <img src="../assets/imagenes/Logotipo.svg" alt="Ferreluz" class="footer-logo">
+                    <p>Tu ferretería de confianza con más de 10 años de experiencia.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Enlaces Rápidos</h4>
+                    <ul>
+                        <li><a href="index-cliente-cliente.html">Inicio</a></li>
+                        <li><a href="sobre_nosotros.html">Sobre Nosotros</a></li>
+                        <li><a href="producto.html">Productos</a></li>
+                        <li><a href="contactanos.html">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Categorías</h4>
+                    <ul>
+                        <li><a href="#">Herramientas Manuales</a></li>
+                        <li><a href="#">Herramientas Eléctricas</a></li>
+                        <li><a href="#">Materiales Eléctricos</a></li>
+                        <li><a href="#">Iluminación</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contacto</h4>
+                    <div class="contact-info">
+                        <p><i class="fas fa-map-marker-alt"></i> Calle 11 # 7-52, Barrio San Antonio</p>
+                        <p><i class="fas fa-phone"></i> +57 310 123 4567</p>
+                        <p><i class="fas fa-envelope"></i> info@ferreluz.com</p>
+                        <p><i class="fas fa-clock"></i> Lun-Vie: 8:00 AM - 6:00 PM</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Ferretería Ferreluz. Todos los derechos reservados.</p>
+            </div>
+            </div>
+    </footer>
+
+    <script>
+        window.BASE_URL = 'http://localhost:8084/ferreluz-backend';
+    </script>
+    <script src="../general/assets/js/auth.js"></script>
+    <script src="assets/js/mis-compras.js"></script>
+</body>
+</html>

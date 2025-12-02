@@ -1,0 +1,179 @@
+<!-- ubicacion.html -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cómo Llegar - Ferreluz</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/estilos.css">
+    <script>
+        // Obtener el contexto de la aplicación desde la URL
+        const pathParts = window.location.pathname.split('/');
+        const contextPath = pathParts.length > 1 ? pathParts[1] : '';
+        window.BASE_URL = window.location.origin + (contextPath ? '/' + contextPath : '');
+    </script>
+</head>
+<body>
+    <header>  
+      <a href="index-cliente.html" class="logo-link">
+            <img src="../imagenes/Logotipo.svg" alt="Ferreluz" class="logo">
+        </a>
+        <div class="barra-busqueda">
+            <div class="espacio_filtro">
+                <i class="fa-solid fa-sliders"></i>
+                <select class="filtro">
+                    <option selected>Filtrar</option>
+                    <option>Herramientas</option>
+                    <option>Cocina</option>
+                    <option>Sala</option>
+                    <option>Baño</option>
+                    <option>Exteriores</option>
+                    <option>Cerámica</option>
+                    <option>Electrónica</option>
+                </select>
+            </div>
+            <input type="text" placeholder="Buscar producto...">
+            <button class="btn_buscar"><i class="fas fa-search"></i></button>
+        </div>
+        < <div class="user-section">
+            <div id="usuarioNoLogueado" class="user-state">
+                <a href="../general/login.html" class="btn_sesion"> 
+                    <span>Iniciar Sesión</span>
+                    <i class="fa-regular fa-circle-user"></i>
+                </a>
+            </div>
+            
+            <div id="usuarioLogueado" class="user-state" style="display: none;">
+                <div class="user-info">
+                    <i class="fas fa-user"></i>
+                    <span class="user-name" data-usuario-info="nombre">Usuario</span>
+                    <div class="user-menu">
+                        <a href="perfil.html"><i class="fas fa-user-circle"></i> Mi Perfil</a>
+                        <a href="carrito.html"><i class="fas fa-shopping-cart"></i> Mi Carrito</a>
+                        <a href="#" onclick="window.location.href='../general/login.html'; localStorage.removeItem('usuario');"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+  <!-- Menú Naranja Original -->
+    <nav class="nav-main">
+        <div class="nav-container">
+            <div class="nav-links">
+                <a href="index-cliente.html" class="nav-link">Inicio</a>
+                <a href="sobre_nosotros.html" class="nav-link">Sobre Nosotros</a>
+                <a href="ubicacion.html" class="nav-link active">Cómo llegar</a>
+                <a href="contactanos.html" class="nav-link">Servicio al Cliente</a>
+            </div>
+        </div>
+    </nav>
+    <main class="main-content container">
+        <section class="how-to-get-section">
+            <h2>Cómo Llegar a Ferretería Ferreluz</h2>
+
+            <div class="contact-info">
+                <h3>Información de Contacto</h3>
+                <p><strong>Dirección:</strong> Calle 11 # 7 - 52, Barrio San Antonio, Colombia</p>
+                <p><strong>Teléfono:</strong> +57 310 123 4567</p>
+                <p><strong>Email:</strong> info@ferreluz.com</p>
+                <p><strong>Horario:</strong> Lunes a Viernes: 8:00 AM - 6:00 PM | Sábados: 9:00 AM - 2:00 PM</p>
+            </div>
+
+            <div class="map-container">
+                <h3>Nuestra Ubicación en el Mapa</h3>
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.521260322283!2d-75.571580924687!3d6.244220893798674!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e44285436af4091%3A0x16b7da30683ac6a8!2sFERRETER%C3%8DA%20COLOMBIA%20MEDELLIN!5e0!3m2!1ses!2sco!4v1700000000000!5m2!1ses!2sco"
+                    width="100%"
+                    height="450"
+                    style="border:0;"
+                    allowfullscreen=""
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+
+            <div class="directions-text">
+                <h3>Indicaciones Clave</h3>
+                <ul>
+                    <li>Estamos ubicados a <strong>frente al supermercado de la 11</strong>, sentido sur-norte.</li>
+                    <li>Verás nuestro letrero grande con el logo de <strong>"Ferreluz"</strong> en la fachada.</li>
+                    <li>Si vienes en coche, hay un <strong>parqueadero público</strong> a media cuadra.</li>
+                    <li>Servicio de <strong>domicilios gratis</strong> en el área local.</li>
+                    <li>Acceso fácil para <strong>personas con movilidad reducida</strong>.</li>
+                </ul>
+            </div>
+            
+            <div class="transport-options">
+                <h3>Opciones de Transporte</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 20px;">
+                    <div style="background: #f8f9fa; padding: 15px; border-radius: 8px;">
+                        <h4 style="color: #3e469d; margin-bottom: 10px;">
+                            <i class="fas fa-bus"></i> Transporte Público
+                        </h4>
+                        <p>Rutas de bus: 123, 456, 789</p>
+                        <p>Metro: Estación San Antonio (a 3 cuadras)</p>
+                    </div>
+                    
+                    <div style="background: #f8f9fa; padding: 15px; border-radius: 8px;">
+                        <h4 style="color: #3e469d; margin-bottom: 10px;">
+                            <i class="fas fa-car"></i> En Vehículo
+                        </h4>
+                        <p>Parqueadero público disponible</p>
+                        <p>Zona de carga y descarga</p>
+                    </div>
+                    
+                    <div style="background: #f8f9fa; padding: 15px; border-radius: 8px;">
+                        <h4 style="color: #3e469d; margin-bottom: 10px;">
+                            <i class="fas fa-bicycle"></i> Bicicleta
+                        </h4>
+                        <p>Cicloruta disponible</p>
+                        <p>Estacionamiento para bicicletas</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2025 Ferretería Ferreluz. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+    
+    <div class="flotante-inferior-derecha">
+        <i class="fab fa-whatsapp whatsapp-flotante"></i>
+        <a href="carrito.html" class="btn-mi-carrito">
+            <span class="contador-carrito">0</span>
+            Mi carrito <i class="fas fa-shopping-cart"></i>
+        </a>
+    </div>
+<script src="../general/assets/js/auth.js"></script>
+    <script>
+        // Actualizar contador del carrito
+        async function actualizarContadorCarrito() {
+            try {
+                const baseUrl = window.BASE_URL || '';
+                const response = await fetch(`${baseUrl}/carrito`);
+                if (response.ok) {
+                    const carrito = await response.json();
+                    const contadores = document.querySelectorAll('.contador-carrito');
+                    contadores.forEach(contador => {
+                        contador.textContent = carrito.length;
+                        contador.style.display = carrito.length > 0 ? 'block' : 'none';
+                    });
+                }
+            } catch (error) {
+                console.error('Error actualizando contador:', error);
+            }
+        }
+        
+        // Actualizar contador al cargar la página
+        document.addEventListener('DOMContentLoaded', function() {
+            actualizarContadorCarrito();
+        });
+    </script>
+</body>
+</html>

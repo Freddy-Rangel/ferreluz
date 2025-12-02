@@ -1,0 +1,144 @@
+<!-- sobre_nosotros.html -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre Nosotros - Ferreluz</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/estilos.css">
+    <script>
+        // Obtener el contexto de la aplicación desde la URL
+        const pathParts = window.location.pathname.split('/');
+        const contextPath = pathParts.length > 1 ? pathParts[1] : '';
+        window.BASE_URL = window.location.origin + (contextPath ? '/' + contextPath : '');
+    </script>
+</head>
+<body>
+    <header>  
+       <a href="index-cliente.html" class="logo-link">
+            <img src="../imagenes/Logotipo.svg" alt="Ferreluz" class="logo">
+        </a>
+        <div class="barra-busqueda">
+            <div class="espacio_filtro">
+                <i class="fa-solid fa-sliders"></i>
+                <select class="filtro">
+                    <option selected>Filtrar</option>
+                    <option>Herramientas</option>
+                    <option>Cocina</option>
+                    <option>Sala</option>
+                    <option>Baño</option>
+                    <option>Exteriores</option>
+                    <option>Cerámica</option>
+                    <option>Electrónica</option>
+                </select>
+            </div>
+            <input type="text" placeholder="Buscar producto...">
+            <button class="btn_buscar"><i class="fas fa-search"></i></button>
+        </div>
+         <div class="user-section">
+            <div id="usuarioNoLogueado" class="user-state">
+                <a href="../general/login.html" class="btn_sesion"> 
+                    <span>Iniciar Sesión</span>
+                    <i class="fa-regular fa-circle-user"></i>
+                </a>
+            </div>
+            
+            <div id="usuarioLogueado" class="user-state" style="display: none;">
+                <div class="user-info">
+                    <i class="fas fa-user"></i>
+                    <span class="user-name" data-usuario-info="nombre">Usuario</span>
+                    <div class="user-menu">
+                        <a href="perfil.html"><i class="fas fa-user-circle"></i> Mi Perfil</a>
+                        <a href="carrito.html"><i class="fas fa-shopping-cart"></i> Mi Carrito</a>
+                        <a href="#" onclick="window.location.href='../general/login.html'; localStorage.removeItem('usuario');"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+  <!-- Menú Naranja Original -->
+    <nav class="nav-main">
+        <div class="nav-container">
+            <div class="nav-links">
+                <a href="index-cliente.html" class="nav-link">Inicio</a>
+                <a href="sobre_nosotros.html" class="nav-link">Sobre Nosotros</a>
+                <a href="ubicacion.html" class="nav-link">Cómo llegar</a>
+                <a href="contactanos.html" class="nav-link">Servicio al Cliente</a>
+            </div>
+        </div>
+    </nav>
+    
+    <section class="sobre-nosotros">
+        <div class="container">
+            <h1 class="heading-1">Conoce Nuestra Ferretería</h1>
+            <p class="subtitulo">Más de 10 años construyendo confianza.</p>
+
+            <div class="contenido-sobre-nosotros">
+                <div class="imagen-sobre-nosotros">
+                    <img src="../imagenes/fachada.jpeg" alt="Fachada de la Ferretería Ferreluz" onerror="this.src='assets/imagenes/default-product.jpg'">
+                </div>
+                <div class="texto-sobre-nosotros">
+                    <h2>Nuestra Historia</h2>
+                    <p>Desde nuestra fundación en el año 2015, nos hemos dedicado a ser el aliado de confianza. Comenzamos como un pequeño negocio familiar con la visión de ofrecer productos de la más alta calidad y un servicio al cliente excepcional.</p>
+                    <p>A lo largo de los años, hemos crecido y evolucionado, ampliando nuestro catálogo para incluir las últimas innovaciones en herramientas, materiales de construcción, seguridad industrial y artículos para el hogar. Pero nuestra esencia permanece intacta: la pasión por el buen servicio y el compromiso con la satisfacción de nuestros clientes.</p>
+
+                    <h2>Nuestra Misión</h2>
+                    <p>Proveer soluciones integrales en herramientas y materiales para la construcción y el hogar, garantizando productos de calidad, precios competitivos y un asesoramiento experto que supere las expectativas de nuestros clientes.</p>
+
+                    <h2>Nuestros Valores</h2>
+                    <ul class="lista">
+                        <li><i class="fa-solid fa-square-check"></i><strong style="padding-left: .5rem;">Calidad:</strong> Solo ofrecemos productos que cumplen con los más altos estándares.</li>
+                        <li><i class="fa-solid fa-square-check"></i><strong style="padding-left: .5rem;">Servicio al Cliente:</strong> Tu satisfacción es nuestra prioridad.</li>
+                        <li><i class="fa-solid fa-square-check"></i><strong style="padding-left: .5rem;">Confiabilidad:</strong> Somos tu socio de confianza para cada proyecto.</li>
+                        <li><i class="fa-solid fa-square-check"></i><strong style="padding-left: .5rem;">Innovación:</strong> Nos mantenemos actualizados con las últimas tendencias del mercado.</li>
+                        <li><i class="fa-solid fa-square-check"></i><strong style="padding-left: .5rem;">Compromiso:</strong> Con nuestra comunidad y el desarrollo local.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="llamada-a-accion">
+                <p>¡Visítanos o explora nuestro catálogo en línea y descubre todo lo que tenemos para tu próximo proyecto!</p>
+                <a href="index-cliente.html" class="btn-principal">Ver Productos</a>
+                <a href="contactanos.html" class="btn-secundario">Contáctanos</a>
+            </div>
+        </div>
+    </section>
+    
+    <div class="flotante-inferior-derecha">
+        <i class="fab fa-whatsapp whatsapp-flotante"></i>
+        <a href="carrito.html" class="btn-mi-carrito">
+            <span class="contador-carrito">0</span>
+            Mi carrito <i class="fas fa-shopping-cart"></i>
+        </a>
+    </div>
+   <script src="../general/assets/js/auth.js"></script>
+
+    <script>
+        // Actualizar contador del carrito
+        async function actualizarContadorCarrito() {
+            try {
+                const baseUrl = window.BASE_URL || '';
+                const response = await fetch(`${baseUrl}/carrito`);
+                if (response.ok) {
+                    const carrito = await response.json();
+                    const contadores = document.querySelectorAll('.contador-carrito');
+                    contadores.forEach(contador => {
+                        contador.textContent = carrito.length;
+                        contador.style.display = carrito.length > 0 ? 'block' : 'none';
+                    });
+                }
+            } catch (error) {
+                console.error('Error actualizando contador:', error);
+            }
+        }
+        
+        // Actualizar contador al cargar la página
+        document.addEventListener('DOMContentLoaded', function() {
+            actualizarContadorCarrito();
+        });
+    </script>
+</body>
+</html>

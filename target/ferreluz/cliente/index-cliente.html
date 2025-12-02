@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ferreluz - Ferretería en Línea</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="assets/css/estilos.css" />
+  </head>
+  <body>
+    <!-- Header Original -->
+    <header>
+      <a href="index-cliente.html" class="logo-link">
+        <img src="../imagenes/Logotipo.svg" alt="Ferreluz" class="logo" />
+      </a>
+
+      <div class="barra-busqueda">
+        <div class="espacio_filtro">
+          <i class="fa-solid fa-sliders"></i>
+          <select class="filtro" id="filtroCategoria">
+            <option value="">Todas las categorías</option>
+            <option value="Herramientas Manuales">Herramientas Manuales</option>
+            <option value="Herramientas Eléctricas">
+              Herramientas Eléctricas
+            </option>
+            <option value="Materiales Eléctricos">Materiales Eléctricos</option>
+            <option value="Iluminación">Iluminación</option>
+            <option value="Ferretería General">Ferretería General</option>
+          </select>
+        </div>
+        <input
+          type="text"
+          placeholder="Buscar producto..."
+          class="barra-busqueda-input"
+          id="barraBusquedaInput"
+        />
+        <button class="btn_buscar" id="btnBuscar">
+          <i class="fas fa-search"></i>
+        </button>
+      </div>
+
+      <div class="user-section">
+        <div id="usuarioNoLogueado" class="user-state">
+          <a href="../general/login.html" class="btn_sesion">
+            <span>Iniciar Sesión</span>
+            <i class="fa-regular fa-circle-user"></i>
+          </a>
+        </div>
+
+        <div id="usuarioLogueado" class="user-state" style="display: none">
+          <div class="user-info">
+            <i class="fas fa-user"></i>
+            <span class="user-name" data-usuario-info="nombre">Usuario</span>
+            <div class="user-menu">
+              <a href="perfil.html"
+                ><i class="fas fa-user-circle"></i> Mi Perfil</a
+              >
+              <a href="carrito.html"
+                ><i class="fas fa-shopping-cart"></i> Mi Carrito</a
+              >
+              <a href="carrito.html"
+                ><i class="fas fa-shopping-cart"></i> Mis Pedidos</a
+              >
+              <a
+                href="#"
+                onclick="window.location.href='../general/login.html'; localStorage.removeItem('usuario');"
+                ><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Menú Naranja Original -->
+    <nav class="nav-main">
+      <div class="nav-container">
+        <div class="nav-links">
+          <a href="index-cliente.html" class="nav-link active">Inicio</a>
+          <a href="sobre_nosotros.html" class="nav-link">Sobre Nosotros</a>
+          <a href="ubicacion.html" class="nav-link">Cómo llegar</a>
+          <a href="contactanos.html" class="nav-link">Servicio al Cliente</a>
+          <!-- <a href="producto.html" class="nav-link">Todos los Productos</a> -->
+        </div>
+      </div>
+    </nav>
+
+    <!-- Contenido Principal Corregido -->
+    <div class="productos">
+      <div class="seccion-productos">
+        <h2 class="titulo-seccion">Productos Recomendados</h2>
+        <div class="grid-producto" id="gridProductos">
+          <div class="cargando">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Cargando productos...</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="seccion-productos">
+        <h2 class="titulo-seccion">Lo más comprado en la semana</h2>
+        <div class="grid-producto" id="gridDestacados">
+          <div class="cargando">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Cargando productos destacados...</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sección de Todos los Productos - CORREGIDA -->
+      <div class="seccion-productos">
+        <h2 class="titulo-seccion">Todos los Productos</h2>
+        <div class="grid-todos-productos" id="gridTodosProductos">
+          <div class="cargando">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Cargando todos los productos...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Botones Flotantes Originales -->
+    <div class="flotante-inferior-derecha">
+      <a
+        href="https://wa.me/573101234567"
+        class="whatsapp-flotante"
+        target="_blank"
+      >
+        <i class="fab fa-whatsapp"></i>
+      </a>
+      <a href="carrito.html" class="btn-mi-carrito">
+        <span class="contador-carrito">0</span>
+        Mi carrito <i class="fas fa-shopping-cart"></i>
+      </a>
+    </div>
+
+    <script>
+      window.BASE_URL = "http://localhost:8084/ferreluz-backend";
+    </script>
+    <script src="../general/assets/js/auth.js"></script>
+    <script src="assets/js/script.js"></script>
+  </body>
+</html>

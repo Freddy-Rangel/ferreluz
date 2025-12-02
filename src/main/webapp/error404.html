@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página No Encontrada - Ferreluz</title>
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/estilos.css">
+    <style>
+        .error-container {
+            text-align: center;
+            padding: 50px 20px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .error-code {
+            font-size: 120px;
+            font-weight: bold;
+            color: #3e469d;
+            margin-bottom: 20px;
+        }
+        
+        .error-message {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="error-container">
+        <div class="error-code">404</div>
+        <div class="error-message">Página No Encontrada</div>
+        <p>Lo sentimos, la página que buscas no existe.</p>
+        <a href="index.html" class="btn-principal" style="display: inline-block; margin-top: 20px;">
+            Volver al Inicio
+        </a>
+    </div>
+</body>
+</html>

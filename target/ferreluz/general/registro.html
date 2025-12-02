@@ -1,0 +1,189 @@
+<!-- registro.html -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear Cuenta - Ferreluz</title>
+    <link rel="stylesheet" href="assets/css/login.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        .registro-container {
+            padding: 40px 45px !important;
+            max-width: 800px; /* Más ancho */
+            width: 100%;
+            min-height: 100vh;
+            overflow-y: auto;
+        }
+
+        .registro-container h2 {
+            margin-bottom: 25px;
+        }
+
+        /* GRID de 2 columnas */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px 25px; /* espacio filas / columnas */
+        }
+
+        /* Elementos que deben ocupar 2 columnas completas */
+        .col-2 {
+            grid-column: span 2;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .input-group label {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .input-group input {
+            padding: 12px 14px;
+            font-size: 15px;
+            border-radius: 8px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .boton {
+            width: 100%;
+            padding: 14px;
+            margin-top: 20px;
+            font-size: 17px;
+            border-radius: 8px;
+        }
+
+        .links {
+            margin-top: 25px;
+            text-align: center;
+        }
+
+        /* Responsive: En móviles vuelve a una columna */
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            .col-2 {
+                grid-column: span 1;
+            }
+            .registro-container {
+                max-width: 95%;
+                padding: 25px !important;
+                min-height: auto;
+            }
+            .container-login {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="contenedor">
+
+        <!-- Imagen lateral -->
+        <div class="container-login">
+            <img src="../imagenes/lux.jpeg" class="imagen-banner" alt="Imagen equipo">
+            <div class="filtro"></div>
+        </div>
+
+        <!-- Panel de registro -->
+        <div class="registro-container">
+
+            <a href="index.html">
+                <img src="../imagenes/Logotipo.svg" class="logo" alt="Logo Ferreluz">
+            </a>
+
+            <h2>Crea tu cuenta fácilmente</h2>
+
+            <div id="mensajeExito" class="mensaje-exito" style="display:none;">
+                <i class="fas fa-check-circle"></i>
+                <span>¡Cuenta creada exitosamente!</span>
+            </div>
+
+            <form class="registro" id="formRegistro">
+
+                <div class="form-grid">
+
+                    <div class="input-group">
+                        <label for="nombre">Nombre completo:</label>
+                        <input type="text" id="nombre" name="nombre" placeholder="Ej: Juan Pérez" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="email">Correo electrónico:</label>
+                        <input type="email" id="email" name="email" placeholder="Ej: tu@correo.com" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="telefono">Teléfono de contacto:</label>
+                        <input type="tel" id="telefono" name="telefono" placeholder="Ej: 3001234567" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="direccion">Dirección:</label>
+                        <input type="text" id="direccion" name="direccion" placeholder="Ej: Calle 123 #45-67">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="usuario">Usuario:</label>
+                        <input type="text" id="usuario" name="usuario" placeholder="Elige un nombre de usuario" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="contraseña">Contraseña:</label>
+                        <input type="password" id="contraseña" name="contraseña" placeholder="Crea una contraseña segura" required minlength="6">
+                    </div>
+
+                    <div class="input-group col-2">
+                        <label for="confirmar_contraseña">Confirmar contraseña:</label>
+                        <input type="password" id="confirmar_contraseña" name="confirmar_contraseña" placeholder="Repite tu contraseña" required>
+                    </div>
+
+                    <div class="input-group checkbox-group col-2">
+                        <input type="checkbox" id="terminos" required>
+                        <label for="terminos">
+                            Acepto los <a href="#">términos y condiciones</a> y la 
+                            <a href="#">política de privacidad</a>.
+                        </label>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="boton">
+                    <i class="fas fa-user-plus"></i> Crear Cuenta
+                </button>
+            </form>
+
+            <div class="links">
+                <a href="login.html">
+                    <i class="fas fa-sign-in-alt"></i> ¿Ya tienes cuenta? Inicia sesión
+                </a>
+            </div>
+
+            <div id="mensajeErrorRegistro" class="mensaje-error" style="display:none;"></div>
+        </div>
+
+    </div>
+
+    <script>
+        // Obtener el contexto de la aplicación desde la URL
+        const pathParts = window.location.pathname.split('/');
+        const contextPath = pathParts.length > 1 ? pathParts[1] : '';
+        window.BASE_URL = window.location.origin + (contextPath ? '/' + contextPath : '');
+    </script>
+
+    <script src="assets/js/auth.js"></script>
+</body>
+</html>

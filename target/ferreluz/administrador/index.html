@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administración - Ferreluz</title>
+    <link rel="stylesheet" href="assets/css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="admin-body">
+    <!-- Header del Administrador -->
+    <header class="admin-header">
+        <div class="admin-navbar">
+            <div class="admin-brand">
+                <img src="../imagenes/Logotipo.svg" alt="Ferreluz" class="admin-logo">
+                <span>Panel de Administración</span>
+            </div>
+            <div class="admin-user">
+                <div class="user-welcome">
+                    <i class="fas fa-user-shield"></i>
+                    <span id="adminNombre">Administrador</span>
+                </div>
+                <div class="user-actions">
+                    <a href="../cliente/index-cliente.html" class="btn-store">
+                        <i class="fas fa-store"></i> Ir a Tienda
+                    </a>
+                    <a href="#" onclick="authManager.cerrarSesion()" class="btn-logout">
+                        <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <nav class="admin-menu">
+                <a href="index.html" class="menu-item active">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="productos.html" class="menu-item">
+                    <i class="fas fa-boxes"></i>
+                    <span>Gestión de Productos</span>
+                    <span class="menu-badge" id="badgeProductos">0</span>
+                </a>
+                <a href="añadir_producto.html" class="menu-item">
+                    <i class="fas fa-plus-circle"></i>
+                    <span>Añadir Producto</span>
+                </a>
+                <a href="#" class="menu-item">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>Ventas</span>
+                </a>
+                <a href="#" class="menu-item">
+                    <i class="fas fa-users"></i>
+                    <span>Clientes</span>
+                    <span class="menu-badge" id="badgeClientes">0</span>
+                </a>
+                <div class="menu-divider"></div>
+                <a href="../cliente/index-cliente.html" class="menu-item">
+                    <i class="fas fa-store"></i>
+                    <span>Ver Tienda</span>
+                </a>
+                <a href="../login.html" class="menu-item logout" onclick="authManager.cerrarSesion()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Cerrar Sesión</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Contenido Principal -->
+        <main class="admin-main">
+            <div class="dashboard-header">
+                <h1>Dashboard de Administración</h1>
+                <p>Bienvenido al panel de control de Ferreluz</p>
+            </div>
+
+            <!-- Estadísticas -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon total-productos">
+                        <i class="fas fa-boxes"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="totalProductos">0</h3>
+                        <p>Total Productos</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon productos-activos">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="productosActivos">0</h3>
+                        <p>Productos Activos</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon stock-bajo">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="stockBajo">0</h3>
+                        <p>Stock Bajo</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon ventas-hoy">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="ventasHoy">0</h3>
+                        <p>Ventas Hoy</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Acciones Rápidas -->
+            <div class="quick-actions">
+                <h2>Acciones Rápidas</h2>
+                <div class="actions-grid">
+                    <a href="añadir_producto.html" class="action-card">
+                        <i class="fas fa-plus"></i>
+                        <span>Añadir Producto</span>
+                        <small>Agregar nuevo producto al inventario</small>
+                    </a>
+                    <a href="productos.html" class="action-card">
+                        <i class="fas fa-edit"></i>
+                        <span>Gestionar Productos</span>
+                        <small>Editar y administrar productos</small>
+                    </a>
+                    <a href="#" class="action-card">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Ver Reportes</span>
+                        <small>Reportes de ventas y estadísticas</small>
+                    </a>
+                    <a href="#" class="action-card">
+                        <i class="fas fa-users"></i>
+                        <span>Gestionar Clientes</span>
+                        <small>Administrar usuarios clientes</small>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Productos con Stock Bajo -->
+            <div class="section-card">
+                <div class="section-header">
+                    <h3>Productos con Stock Bajo</h3>
+                    <a href="productos.html" class="btn-link">Ver todos</a>
+                </div>
+                <div class="stock-bajo-list" id="stockBajoList">
+                    <div class="cargando">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        <p>Cargando productos...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Actividad Reciente -->
+            <div class="section-card">
+                <div class="section-header">
+                    <h3>Actividad Reciente</h3>
+                </div>
+                <div class="activity-list">
+                    <div class="activity-item">
+                        <div class="activity-icon">
+                            <i class="fas fa-plus-circle"></i>
+                        </div>
+                        <div class="activity-content">
+                            <p>Nuevo producto agregado: <strong>Taladro Profesional</strong></p>
+                            <span class="activity-time">Hace 2 horas</span>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <div class="activity-content">
+                            <p>Venta realizada: <strong>#VENTA-001</strong></p>
+                            <span class="activity-time">Hace 4 horas</span>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon">
+                            <i class="fas fa-user-plus"></i>
+                        </div>
+                        <div class="activity-content">
+                            <p>Nuevo cliente registrado: <strong>María González</strong></p>
+                            <span class="activity-time">Hace 6 horas</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        window.BASE_URL = 'http://localhost:8084/ferreluz-backend';
+    </script>
+    <script src="../general/assets/js/auth.js"></script>
+    <script src="assets/js/admin.js"></script>
+</body>
+</html>
